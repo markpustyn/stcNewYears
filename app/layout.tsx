@@ -1,15 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Poppins as FontSans } from "next/font/google"
-
-import { cn } from "@/lib/utils"
- 
-const fontSans = FontSans({
-    subsets: ['latin'],
-    weight: '300'
-})
-
-
 export const metadata: Metadata = {
   title: "2026 STC New Years",
   description: "2026 STC Youth Activities App",
@@ -29,12 +19,7 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest"></link>
       </head>
 
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans
-        )}
-      >
+      <body className="min-h-screen bg-background antialiased">
         
         {children}
         </body>

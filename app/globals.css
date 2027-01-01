@@ -70,3 +70,44 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+.event-page {
+  --background: 39 56% 86%;
+  --foreground: 24 24% 12%;
+  --card: 40 67% 94%;
+  --card-foreground: var(--foreground);
+  --primary: 3 70% 38%;
+  --primary-foreground: 39 100% 96%;
+  --accent: 38 42% 79%;
+  --accent-foreground: var(--foreground);
+  --muted-foreground: 25 24% 33%;
+  --border: 32 29% 65%;
+  --ring: var(--primary);
+
+  min-height: 100vh;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgb(125 77 45 / 6%) 2px 3px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgb(125 77 45 / 7%) 3px 4px);
+}
+
+.event-page .font-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.program-panel {
+  background-color: #49121c;
+  color: #fff1dc;
+}
+
+.woven-trim {
+  height: 22px;
+  border-block: 2px solid #49121c;
+  background:
+    conic-gradient(from 45deg, #a32520 25%, transparent 0 50%, #a32520 0 75%, transparent 0)
+      0 0 / 18px 18px,
+    conic-gradient(from 45deg, #2f2019 25%, transparent 0 50%, #2f2019 0 75%, transparent 0)
+      9px 0 / 18px 18px,
+    #f5e4c7;
+}

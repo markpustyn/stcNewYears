@@ -1,38 +1,23 @@
-"use client"
-
-import Image from "next/image"
+import type { ReactNode } from "react"
 
 type HeaderProps = {
-  isDark: boolean
+  lang: "en" | "uk"
+  children: ReactNode
 }
 
-function Header({ isDark }: HeaderProps) {
-  return (
-    <header className="w-full max-w-6xl px-2 sm:px-0 pt-2 sm:pt-4">
-      <div className="flex items-center gap-3 min-w-0">
-        <Image
-          src="/logo.png"
-          alt="STC logo"
-          width={64}
-          height={64}
-          className="h-14 w-14 sm:h-16 sm:w-16 shrink-0"
-          priority
-        />
+export default function Header({ lang, children }: HeaderProps) {
+  const isUkrainian = lang === "uk"
 
-        <h1
-          className={[
-            "min-w-0 font-semibold leading-tight",
-            "text-[20px] sm:text-2xl",
-            "whitespace-normal sm:whitespace-nowrap",
-            "break-words",
-            isDark ? "text-white" : "text-zinc-900",
-          ].join(" ")}
-        >
-          2026 New Years Celebration
-        </h1>
+  return (
+    <header className="mx-auto max-w-6xl px-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border py-5">
+        <p className="font-serif text-xl font-bold">Slavic Trinity Church</p>
+        <nav aria-label={isUkrainian ? "Навігація" : "Main navigation"} className="flex gap-6 text-sm">
+          <a className="hover:text-primary hover:underline" href="#program">{isUkrainian ? "Розклад" : "Schedule"}</a>
+          <a className="hover:text-primary hover:underline" href="#activities">{isUkrainian ? "Активності" : "Activities"}</a>
+        </nav>
+        {children}
       </div>
     </header>
   )
 }
-
-export default Header

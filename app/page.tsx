@@ -12,8 +12,6 @@ import {
   FaMusic,
   FaPaintBrush,
   FaQuestionCircle,
-  FaSun,
-  FaMoon,
   FaComment
 } from "react-icons/fa"
 import Header from "./header"
@@ -24,25 +22,7 @@ type Lang = "en" | "uk"
 
 export default function Home() {
   const [openCard, setOpenCard] = useState<number | null>(null)
-  const [hoverCard, setHoverCard] = useState<number | null>(null)
   const year = new Date().getFullYear()
-
-  // theme toggle (saved)
-  const [theme, setTheme] = useState<"dark" | "light">("light")
-  useEffect(() => {
-    const saved =
-      (typeof window !== "undefined" &&
-        (localStorage.getItem("theme") as "dark" | "light" | null)) ||
-      null
-    if (saved === "light" || saved === "dark") setTheme(saved)
-  }, [])
-  useEffect(() => {
-    if (typeof window === "undefined") return
-    localStorage.setItem("theme", theme)
-  }, [theme])
-
-  const isDark = theme === "dark"
-
 
   const [lang, setLang] = useState<Lang>("en")
   useEffect(() => {
@@ -261,90 +241,69 @@ export default function Home() {
   const list = lang === "uk" ? UKdata : ENdata
 
   return (
-    <div
-      className={
-        isDark
-          ? "min-h-screen bg-black text-zinc-100 flex flex-col items-center px-2 sm:px-6"
-          : "min-h-screen bg-white text-zinc-900 flex flex-col items-center px-2 sm:px-6"
-      }
-    >
-      <div className="w-full max-w-6xl pt-4">
-        <Header isDark={isDark} />
+    <main className="event-page" lang={lang}>
+      <div className="woven-trim" aria-hidden="true" />
+      <Header lang={lang}>
+        <Button
+          onClick={() => setLang(lang === "en" ? "uk" : "en")}
+          className="rounded-none font-serif text-base"
+          lang={lang === "en" ? "uk" : "en"}
+        >
+          {lang === "en" ? "Українська" : "English"}
+        </Button>
+      </Header>
 
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-          <Button
-            variant={isDark ? "secondary" : "default"}
-            onClick={() => setLang((prev) => (prev === "en" ? "uk" : "en"))}
-            className="h-10 w-full sm:w-auto px-4 whitespace-nowrap"
-          >
-            {lang === "en" ? "Український" : "English"}
-          </Button>
-
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? "light" : "dark")}
-            className={
-              isDark
-                ? "h-10 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-4 text-sm text-zinc-100 hover:border-zinc-600"
-                : "h-10 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 text-sm text-zinc-900 hover:border-zinc-400"
-            }
-            aria-label="Toggle theme"
-          >
-            {isDark ? <FaSun /> : <FaMoon />}
-            <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
-          </button>
+      <div className="woven-trim" aria-hidden="true" />
+      <section id="program" className="program-panel scroll-mt-4 px-5 py-12 sm:py-16" aria-labelledby="program-title">
+        <div className="mx-auto max-w-3xl">
+          <h1 id="program-title" className="mb-6 text-center font-serif text-4xl font-bold">
+            {lang === "uk" ? "Розклад" : "Schedule"}
+          </h1>
+          <EventSchedule lang={lang} />
         </div>
-      </div>
+      </section>
+      <div className="woven-trim" aria-hidden="true" />
 
-      <div className="mt-6 w-full max-w-5xl">
-        <EventSchedule isDark={isDark} lang={lang} />
-      </div>
+      <section id="activities" className="mx-auto max-w-6xl scroll-mt-4 px-5 py-12 sm:py-16" aria-labelledby="activities-title">
+        <h2 id="activities-title" className="mb-8 text-center font-serif text-4xl font-bold">
+          {lang === "uk" ? "Активності" : "Activities"}
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((item) => {
+            const isOpen = openCard === item.id
 
-      <div className="mt-12 grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
-        {list.map((item) => {
-          const isOpen = openCard === item.id
-          const isHovered = hoverCard === item.id
-
-          return (
-            <Card
-              key={item.id}
-              onClick={() => setOpenCard(isOpen ? null : item.id)}
-              onMouseEnter={() => setHoverCard(item.id)}
-              onMouseLeave={() => setHoverCard(null)}
-              className={
-                isDark
-                  ? `cursor-pointer rounded-2xl bg-zinc-900 border border-zinc-800 transition-all duration-300
-                     hover:border-zinc-600 hover:shadow-[0_0_25px_rgba(255,255,255,0.08)]
-                     ${isOpen || isHovered ? "border-zinc-500 shadow-[0_0_30px_rgba(255,255,255,0.12)]" : ""}`
-                  : `cursor-pointer rounded-2xl bg-white border border-zinc-200 transition-all duration-300
-                     hover:border-zinc-400 hover:shadow-[0_0_25px_rgba(0,0,0,0.08)]
-                     ${isOpen || isHovered ? "border-zinc-500 shadow-[0_0_30px_rgba(0,0,0,0.10)]" : ""}`
-              }
-            >
-              <CardHeader className="pb-2">
-                <div className="flex items-center gap-3">
-                  <span className={isDark ? "text-zinc-300" : "text-zinc-700"}>{item.icon}</span>
-                  <CardTitle className={isDark ? "text-base font-semibold text-zinc-100" : "text-base font-semibold text-zinc-900"}>
-                    {item.title}
+            return (
+              <Card key={item.id} className="rounded-none border-border shadow-none hover:border-primary">
+                <CardHeader className="p-0">
+                  <CardTitle>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`activity-${item.id}`}
+                      onClick={() => setOpenCard(isOpen ? null : item.id)}
+                      className="flex w-full items-center gap-3 px-5 pb-3 pt-5 text-left font-serif text-lg focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                    >
+                      <span className="shrink-0 text-primary" aria-hidden="true">{item.icon}</span>
+                      <span className="flex-1">{item.title}</span>
+                      <span className="text-primary" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                    </button>
                   </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className={isDark ? "text-zinc-400" : "text-zinc-600"}>{item.content}</p>
-                {isOpen && (
-                  <p className={isDark ? "mt-3 text-zinc-300 leading-relaxed" : "mt-3 text-zinc-700 leading-relaxed"}>
+                </CardHeader>
+                <CardContent className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
+                  <p>{item.content}</p>
+                  <p id={`activity-${item.id}`} hidden={!isOpen} className="mt-3 border-t border-border pt-3 text-card-foreground">
                     {item.description}
                   </p>
-                )}
-              </CardContent>
-            </Card>
-          )
-        })}
-      </div>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+      </section>
 
-      <footer className="mt-20 pb-6 text-xs text-zinc-500">
+      <footer className="border-t border-border px-5 py-6 text-center text-xs text-muted-foreground">
         © {year} Slavic Trinity Church, Sacramento, CA. All Rights Reserved.
       </footer>
-    </div>
+    </main>
   )
 }
