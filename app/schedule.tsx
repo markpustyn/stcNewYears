@@ -20,7 +20,7 @@ const events = [
     description: { en: "Free time", uk: "Вільний час" },
   },
   {
-    time: "5:00 AM to 6:30 AM",
+    time: "5:30 AM to 6:30 AM",
     description: { en: "Small Hall", uk: "Малий зал" },
     activities: {
       en: ["Playing lottery", "Test winner", "Clean up"],
