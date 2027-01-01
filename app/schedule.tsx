@@ -16,7 +16,7 @@ const events = [
     },
   },
   {
-    time: "3:30 AM to 5:00 AM",
+    time: "3:30 AM to 5:30 AM",
     description: { en: "Free time", uk: "Вільний час" },
   },
   {
